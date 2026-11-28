@@ -1,0 +1,391 @@
+\documentclass[aps,prl,onecolumn,amsmath,amssymb]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\setcounter{secnumdepth}{1}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thetable}{S\arabic{table}}
+
+\begin{document}
+\title{Supplemental Material for\\
+Mutually unbiased bases minimize fluctuations of basis-averaged Shannon entropy}
+\date{November 28, 2026}
+\maketitle
+
+\section{Ensemble and radial normalization}
+
+Let $d\geq2$ be the system dimension, $r\geq1$ the integer environment dimension,
+and $L\geq2$ the number of orthonormal measurement bases. A Haar unit vector
+on $\mathbb C^d\otimes\mathbb C^r$ induces a system state $\rho$ by partial trace.
+Taking $r=1$ gives the pure-state ensemble of Conjecture 2 in Ref.~\cite{PRCPZ}.
+For a family $\mathcal B=(B_a)_{a=1}^L$ with basis vectors $b_{ai}$,
+write $p_{ai}=\langle b_{ai},\rho b_{ai}\rangle$. All bases act on the same state
+when evaluating the following random variable:
+\begin{equation}
+ H_a=-\sum_{i=1}^d p_{ai}\log p_{ai},\qquad
+ \bar H=L^{-1}\sum_{a=1}^L H_a,\qquad
+ V(\mathcal B)=\operatorname{Var}_{\rho}(\bar H).
+ \label{eq:variance}
+\end{equation}
+We use natural logarithms and $0\log 0=0$. Suppose a family $\mathcal M$ of
+$L$ pairwise mutually unbiased bases exists in dimension $d$, and write
+$\Delta V=V(\mathcal B)-V(\mathcal M)$. For functions of a family we use
+$\Delta$ for the same subtraction, always at fixed $d,L,r$.
+
+Let $G$ be a $d$ by $r$ matrix with independent entries of density
+$\pi^{-1}\exp(-|z|^2)$ on $\mathbb C$. Set $D=dr$ and
+\begin{equation}
+ R=\operatorname{Tr}(GG^*),\qquad
+ \rho=\frac{GG^*}{R},\qquad X_{ai}=\|G^*b_{ai}\|^2=R\,p_{ai}.
+ \label{eq:gaussian}
+\end{equation}
+The Gaussian direction $G/\sqrt R$, viewed as a vector in $\mathbb C^D$, is
+Haar and independent of the squared length $R$. Tracing out the column index
+gives precisely $\rho$ in Eq.~\eqref{eq:gaussian} \cite{ZS}.
+Here $R$ has the Gamma law with shape $D$ and unit scale, and each $X_{ai}$
+has the Gamma law with shape $r$ and unit scale. In every basis $\sum_iX_{ai}=R$.
+
+With $f(x)=x\log x-x+1$, the Gaussian statistic
+$S_{\mathcal B}=L^{-1}\sum_{ai} f(X_{ai})$ obeys
+\begin{equation}
+ S_{\mathcal B}=R\log R-R\bar H-R+d,\qquad
+ \Delta\operatorname{Var}(S)=D(D+1)\,\Delta V .
+ \label{eq:radial}
+\end{equation}
+In fact the conditional mean of $S_{\mathcal B}$ given $R$ is independent of
+$\mathcal B$, because the state law is unitarily invariant. Its conditional
+variance is $R^2 V(\mathcal B)$. The second identity follows from total variance
+and $\mathbb E R^2=D(D+1)$.
+
+\section{Integral representation and exact Shannon coefficients}
+
+For $x>0$ the following integral removes the logarithm:
+\begin{equation}
+ f(x)=\int_0^\infty
+ \frac{e^{-tx}-e^{-t}+(x-1)t e^{-t}}{t^2}\,dt.
+ \label{eq:log}
+\end{equation}
+The numerator is nonnegative by convexity of $x\mapsto e^{-tx}$. On a compact
+positive $x$-interval, Taylor expansion controls the integrand and its first two
+$x$-derivatives near $t=0$; exponential decay controls the tail. Its integral
+has second derivative $\int_0^\infty e^{-tx}\,dt=1/x$. The value and first
+derivative at $x=1$ vanish, which proves Eq.~\eqref{eq:log}.
+Restriction to $I_n=[1/n,n]$ defines $0\leq f_n(x)\uparrow f(x)$.
+Since $\mathbb E f(X_{ai})^2<\infty$, domination gives $f_n(X_{ai})\to f(X_{ai})$
+in mean square and permits passage to the variance.
+
+For $t>0$ define $A_{\mathcal B}(t)=L^{-1}\sum_{ai}e^{-tX_{ai}}$ and
+$C_R(t)=-d e^{-t}+(R-d)t e^{-t}$. The truncated entropy statistic integrates
+$A_{\mathcal B}(t)+C_R(t)$ against $dt/t^2$ on $I_n$.
+Unitary invariance makes $\mathbb E[A_{\mathcal B}(t)\mid R]$
+independent of the family. In the variance difference at fixed $n$,
+this cancels the difference of the means squared and every mixed term involving
+$C_R$. Since $A_{\mathcal B}$ is bounded and $R$ has finite second moment, Fubini
+on $I_n^2$ leaves the integral of
+$\Delta\mathbb E[A(t)A(s)]$ against $dt\,ds/(t^2s^2)$.
+
+For any two unit vectors $b,c$, put $u=|\langle b,c\rangle|^2$,
+$X=\|G^*b\|^2$ and $Y=\|G^*c\|^2$. A scalar complex Gaussian integral for each
+eigenvalue gives the single-column transform
+$\det(I+tbb^*+scc^*)^{-1}$. Computing the determinant on the span of $b,c$,
+and multiplying over the independent columns, gives the joint transform
+\begin{equation}
+ K_{r,t,s}(u)=\mathbb E e^{-tX-sY}
+   =\big[(1+t)(1+s)-tsu\big]^{-r}.
+ \label{eq:kernel}
+\end{equation}
+The determinant identity holds at $u=1$ as well. Equation~\eqref{eq:kernel}
+is the equal-shape bivariate Gamma transform \cite{Dueck}.
+
+Write $u^{ab}_{ij}=|\langle b_{ai},b_{bj}\rangle|^2$ and $m=1/d$.
+Every cross-basis block has total overlap $d$ and contains $d^2$ entries.
+The same-basis blocks are fixed. Expanding $A(t)A(s)$ therefore gives
+\begin{equation}
+ \Delta\mathbb E[A(t)A(s)]
+ =\frac{1}{L^2}\sum_{a\ne b}
+ \left[\sum_{i,j} K_{r,t,s}(u^{ab}_{ij})-d^2K_{r,t,s}(m)\right].
+ \label{eq:blocks}
+\end{equation}
+The sum over $a\ne b$ is ordered. For $t,s>0$, the kernel is strictly convex
+on $[0,1]$, so every bracket is nonnegative by Jensen's inequality.
+
+For $k\geq2$ introduce $J_k^{ab}=\sum_{ij}(u^{ab}_{ij})^k-d^2m^k$.
+Let $(a)_k=a(a+1)\cdots(a+k-1)$ denote a rising factorial, with $(a)_0=1$.
+In the binomial expansion of Eq.~\eqref{eq:kernel}, the powers zero and one
+cancel in each bracket of Eq.~\eqref{eq:blocks}. Every higher term contains
+$J_k^{ab}\geq0$ by convexity. Monotone convergence permits summing these terms
+and taking the limit of the expanding integration windows. The two identical
+beta integrals and their product coefficient are
+\begin{equation}
+ I_{r,k}=\int_0^\infty\frac{t^{k-2}}{(1+t)^{r+k}}\,dt
+  =\frac{(k-2)!\,r!}{(r+k-1)!},\qquad
+ c_{r,k}=\frac{(r)_k}{k!}\,I_{r,k}^2
+  =\frac{r^2\,k!}{(r)_k\,k^2(k-1)^2}.
+ \label{eq:coefficients}
+\end{equation}
+Combining Eqs.~\eqref{eq:radial} and \eqref{eq:blocks} gives
+\begin{equation}
+ \Delta V=\frac{1}{L^2D(D+1)}
+              \sum_{a\ne b}\sum_{k=2}^{\infty}c_{r,k}J_k^{ab}
+ \ \geq\ \frac{r}{2(r+1)L^2D(D+1)}
+     \sum_{a\ne b}\sum_{ij}(u^{ab}_{ij}-m)^2 .
+ \label{eq:shannon}
+\end{equation}
+Indeed $0\leq J_k^{ab}\leq d^2$ and $k!/(r)_k\leq1$, which also verifies convergence
+at unit overlap. The inequality keeps the $k=2$ term, using
+$J_2^{ab}=\sum_{ij}(u^{ab}_{ij}-m)^2$. Thus $\Delta V=0$ holds exactly for the
+families with all cross-basis overlaps equal to $1/d$.
+
+\section{Laguerre expansion and Tsallis entropies}
+
+An independent derivation uses the generalized Laguerre polynomials
+$L_k^{(r-1)}$ for the Gamma$(r,1)$ weight \cite{Dueck,DLMF}. Their generating
+function is
+\begin{equation}
+ P(z,x)=(1-z)^{-r}\exp[-xz/(1-z)]
+       =\sum_{k\geq0}L_k^{(r-1)}(x)z^k .
+ \label{eq:laguerre}
+\end{equation}
+Using Eq.~\eqref{eq:kernel} and a scalar Gamma integral gives, for $q>0$,
+\begin{equation}
+ \mathbb E[P(z,X)P(w,Y)]=(1-uzw)^{-r},\qquad
+ \mathbb E[X^q P(z,X)]=(r)_q(1-z)^q .
+ \label{eq:generators}
+\end{equation}
+For $a>0$ and real $v\geq0$, we write $(a)_v=\Gamma(a+v)/\Gamma(a)$.
+Both generating integrals are analytic near the origin. There the absolute
+integrands are bounded by a polynomial factor times $\exp[\epsilon(X+Y)]$
+for sufficiently small $\epsilon>0$, which has finite expectation.
+Comparing coefficients in Eq.~\eqref{eq:generators} yields zero for unequal
+polynomial degrees. For equal degree $k$ the joint expectation is
+$u^k(r)_k/k!$. Taking $u=1$ gives squared norm $(r)_k/k!$.
+
+Completeness in the Gamma-weighted square-integrable space and the second
+identity in Eq.~\eqref{eq:generators} now give
+\begin{equation}
+ \mathbb E[X^qY^q]=(r)_q^2\sum_{k\geq0}
+                 \frac{(-q)_k^2}{k!\,(r)_k}\,u^k .
+ \label{eq:power}
+\end{equation}
+Here $(-q)_k$ is always the finite product. The series converges even at $u=1$
+by Parseval because $\mathbb E X^{2q}<\infty$. Cauchy--Schwarz justifies the
+limit in the joint moment from finite polynomial expansions for all $u$.
+
+For $q>0$, $q\ne1$, let $T_q(p)=(1-\sum_i p_i^q)/(q-1)$ and denote the variance
+of its average over bases by $V_q$. A Gaussian sum of $X_{ai}^q$ is $R^q$ times
+the corresponding sum of $p_{ai}^q$. As in Eq.~\eqref{eq:radial}, the difference
+of the variances of the unnormalized sums is therefore $\mathbb E R^{2q}$
+times the difference for the normalized sums. With $\mathbb E R^{2q}=(D)_{2q}$,
+summing Eq.~\eqref{eq:power} and removing the fixed terms yields
+\begin{equation}
+ \Delta V_q=\frac{(r)_q^2}{L^2(D)_{2q}(q-1)^2}
+     \sum_{a\ne b}\sum_{k=2}^\infty
+             \frac{(-q)_k^2}{k!\,(r)_k}\,J_k^{ab}.
+ \label{eq:tsallis}
+\end{equation}
+All terms are nonnegative, and $(-q)_2=q(q-1)$ ensures that the quadratic
+coefficient is positive. Thus the equality criterion again requires pairwise
+unbiased bases. For integral $q\geq2$ the series terminates at $k=q$;
+$r=1$, $q=2$ recovers the case proved in Ref.~\cite{PRCPZ}.
+
+For a direct Shannon check, differentiate the scalar generating integral
+in Eq.~\eqref{eq:generators} with respect to $q$ at $1$. Near $q=1$, Gamma
+integrability at zero and the exponential tail dominate the additional logarithm.
+For $k\geq2$ the coefficient of $z^k$ in the derivative of $(r)_q(1-z)^q$
+comes entirely from $r(1-z)\log(1-z)$ and equals $r/[k(k-1)]$.
+Squaring this coefficient and dividing by the Laguerre squared norm gives
+$c_{r,k}$ in Eq.~\eqref{eq:coefficients}, without differentiating an infinite
+series of joint moments.
+
+\section{Absolute pure-state variance and a five-dimensional example}
+
+We write $\Phi(x)=\sum_{k\geq2}x^k/[k^2(k-1)^2]$, the pure-state kernel with
+the terms of degrees zero and one removed. To obtain an absolute variance
+rather than a difference, first consider one basis. The Haar outcome
+probabilities are independent unit exponential variables divided by their sum,
+so $p$ has the symmetric Dirichlet law with unit parameters. For distinct
+$i,j$ its marginal and two-site moments are
+\begin{equation}
+ M(s)=\mathbb E p_i^s=\frac{\Gamma(d)\Gamma(1+s)}{\Gamma(d+s)},\qquad
+ N(s,t)=\mathbb E p_i^s p_j^t
+   =\frac{\Gamma(d)\Gamma(1+s)\Gamma(1+t)}{\Gamma(d+s+t)} .
+ \label{eq:dirichlet}
+\end{equation}
+The mean entropy is $-dM'(1)$, and its second moment is
+$dM''(2)+d(d-1)\partial_s\partial_t N(1,1)$. On differentiating, the digamma
+and trigamma recurrences $\psi(x+1)=\psi(x)+1/x$ and
+$\psi_1(x+1)=\psi_1(x)-1/x^2$ reduce the variance to
+\begin{equation}
+ V_1=\frac{2\psi_1(2)}{d+1}-\psi_1(d+1).
+ \label{eq:single}
+\end{equation}
+This is the unit-parameter case of the Dirichlet entropy variance
+in Eq.~(5) of Ref.~\cite{Nemenman}. In the quantum setting, Hu, Wang, and
+Wu give precisely Eq.~\eqref{eq:single} in their Eq.~(8) \cite{Hu};
+Mirbach and Korsch previously studied the fluctuations of random-vector
+localization entropy \cite{Mirbach}.
+
+When all $L$ bases coincide, their mean entropy has variance $V_1$.
+Each cross-basis block then contains $d$ unit entries and $d^2-d$ zeros, so that
+$J_k^{ab}=d-d^{2-k}$. Inserting these gaps into Eq.~\eqref{eq:shannon} at $r=1$
+gives the value for every family of $L$ mutually unbiased bases:
+\begin{equation}
+ V(\mathcal M)=V_1-\frac{L-1}{L(d+1)}
+                    \big[\Phi(1)-d\Phi(1/d)\big].
+ \label{eq:absolute}
+\end{equation}
+For $d=5$, $L=3$, Eqs.~\eqref{eq:single} and \eqref{eq:absolute} yield
+$V_1\simeq0.03365506655$ and $V(\mathcal M)\simeq0.007133169818$ in squared
+nats. Serino \emph{et al.} report different minimum entropy sums for two
+families of such triplets and compare their Haar histograms \cite{Serino}.
+The predicted population variance of the entropy sum in bits for either triplet is
+$9V(\mathcal M)/(\log 2)^2\simeq0.1336208256$ in squared bits. Its common
+value concerns the second centered Haar moment; the minimum is sensitive to
+the choice of triplet.
+
+\section{Closed qubit values and direct quadrature}
+
+Set $r=1$, $d=L=2$ and let $t$ denote the squared overlap of the first vectors
+in the two bases. The entire cross-basis block then consists of $t,t,1-t,1-t$.
+In this section $V(t)$ denotes the two-basis variance. Equation~\eqref{eq:shannon}
+reduces to
+\begin{equation}
+ V(t)-V(1/2)=\frac{\Phi(t)+\Phi(1-t)-2\Phi(1/2)}{6},\qquad
+ \Phi(x)=\sum_{k\geq2}\frac{x^k}{k^2(k-1)^2}.
+ \label{eq:qubit}
+\end{equation}
+Partial fractions in the series give
+$\Phi(x)=(1+x)\operatorname{Li}_2(x)-3x-2(1-x)\log(1-x)$, with endpoint
+values given by continuity. For repeated bases the first outcome probability
+$p$ is uniform on $[0,1]$. Its binary entropy has mean $1/2$. The mixed
+logarithm integral in its second moment is
+$\int_0^1 p(1-p)\log p\log(1-p)\,dp=37/108-\pi^2/36$, obtained by
+differentiating the beta integral at $(2,2)$. Consequently
+\begin{equation}
+ V(1)=\frac{7}{12}-\frac{\pi^2}{18},\qquad
+ V(1/2)=\frac{7}{12}-\frac{5\pi^2}{72}
+          -\frac{(\log 2)^2}{4}+\frac{\log 2}{3}.
+ \label{eq:pairvalues}
+\end{equation}
+Each pair of distinct Pauli axes has the same covariance $C=2V(1/2)-V(1)$.
+The variance for their three-measurement average therefore equals
+\begin{equation}
+ V_{\rm Pauli}=\frac{V(1)+2C}{3}
+      =\frac{7}{12}-\frac{2\pi^2}{27}
+        -\frac{(\log 2)^2}{3}+\frac{4\log 2}{9}.
+ \label{eq:pauli}
+\end{equation}
+
+For a Haar qubit let $\boldsymbol n$ be its uniformly distributed Bloch vector.
+Measurement along a unit axis $\boldsymbol v$ gives probabilities
+$(1\pm\boldsymbol n\cdot\boldsymbol v)/2$. For a pair with squared overlap $t$,
+choose axes whose scalar product is $2t-1$. Table~\ref{tab:qubit} integrates
+the squared deviation of the actual mean binary entropy from $1/2$ using
+384 Gauss--Legendre nodes for $n_z$ and 1536 equally spaced azimuthal midpoints.
+
+\begin{table}[ht]
+\caption{Qubit variances in squared nats. The last row uses three pairwise orthogonal Bloch axes.}
+\label{tab:qubit}
+\begin{tabular}{lcc}
+\hline\hline
+Measurement family & Analytic variance & Sphere quadrature \\
+\hline
+Two bases, $t=1/2$ & 0.008879945520 & 0.008879945515 \\
+Two bases, $t=3/4$ & 0.015303543054 & 0.015303543047 \\
+Repeated basis, $t=1$ & 0.035021977717 & 0.035021977694 \\
+Pauli triple & 0.000165934788 & 0.000165934787 \\
+\hline\hline
+\end{tabular}
+\end{table}
+
+\section{An independent mixed-qubit test}
+
+For $d=r=2$ write $\rho=(I+\boldsymbol v\cdot\boldsymbol\sigma)/2$ with
+Bloch vector $\boldsymbol v$. Its direction $\boldsymbol\omega$ is uniform
+on the sphere by unitary invariance. To determine its radius $h=|\boldsymbol v|$,
+let $z$ be its projection onto any fixed axis. The associated outcome
+$p=(1+z)/2$ is the ratio of a Gamma$(2,1)$ variable to the sum of two independent
+Gamma$(2,1)$ variables, which gives $p$ the Beta$(2,2)$ law. The density of $z$
+is therefore $3(1-z^2)/4$. Conditional on $h$, the projection is uniform on
+$[-h,h]$. Integrating over radii, or differentiating this projection density,
+gives the joint measure $3h^2\,dh\,d\boldsymbol\omega/(4\pi)$ on $0<h<1$,
+where $d\boldsymbol\omega$ is the element of solid angle. Thus the Bloch
+vector is uniform in the solid unit ball.
+
+Let $\boldsymbol a,\boldsymbol b$ be the unit vectors specifying two measurement
+axes, $c=\boldsymbol a\cdot\boldsymbol b=2t-1$, and set
+$X=\boldsymbol a\cdot\boldsymbol v$, $Y=\boldsymbol b\cdot\boldsymbol v$.
+The second-order Tsallis entropy of measurement along $\boldsymbol a$ is
+$(1-X^2)/2$. The radial moment $\mathbb E h^4=3/7$ and the isotropic
+fourth moment of a spherical direction give
+$\mathbb E[X^2Y^2]=(1+2c^2)/35$.
+For two bases, their mean Tsallis entropy is $1/2-(X^2+Y^2)/4$.
+Relative to the unbiased pair ($c=0$), all orientation dependence in its variance
+therefore comes from the mixed fourth moment:
+\begin{equation}
+ \Delta V_2=\frac{1}{8}\left(\frac{1+2c^2}{35}-\frac{1}{35}\right)
+           =\frac{c^2}{140}=\frac{9}{3500}\quad(t=4/5).
+ \label{eq:ball}
+\end{equation}
+Directly truncating the analytic series for the same $t$ gives
+$\Delta V\simeq0.00348883222337$ for Shannon entropy and
+$\Delta V_{1/2}\simeq0.00238263539962$ for Tsallis entropy.
+The independent program \texttt{scripts/verify\_induced.py} evaluates the
+entropy functions at outcome probabilities $(1\pm X)/2$ and $(1\pm Y)/2$.
+It uses two coordinates on the solid ball. For the axial projection
+$z=X$ of density $3(1-z^2)/4$, the conditional transverse projection is
+$\sqrt{1-z^2}\,w$, where $w$ has semicircular density
+$2\sqrt{1-w^2}/\pi$ on $[-1,1]$. Thus
+$Y=cz+\sqrt{1-c^2}\sqrt{1-z^2}\,w$. Direct quadrature uses Gauss--Legendre
+nodes in $z$ and a Gauss--Chebyshev rule of the second kind in $w$,
+with 96 and 192 nodes per coordinate at the two resolutions.
+These mixed-state checks probe the radial normalization and the nonterminating
+coefficients of Eqs.~\eqref{eq:shannon} and \eqref{eq:tsallis}.
+
+\section{Scope of the machine-checked inequality}
+
+The Lean 4.30 theorem \texttt{ReciprocalJensen.affineOverlapJensen} verifies the
+following finite-list assertion over a linearly ordered field. Suppose every
+$A-Bu_i$ and $A-Bm$ is positive, $B\ne0$, and $\sum_i(m-u_i)=0$. Then
+$\sum_i (A-Bu_i)^{-1}\geq\sum_i(A-Bm)^{-1}$, with equality exactly when
+$u_i=m$ for every item. For Eq.~\eqref{eq:kernel} at $r=1$ take
+$A=(1+t)(1+s)$, $B=ts$, and the list of all $d^2$ overlaps of a pair of bases.
+The Gaussian representation, integral limits, and entropy identities above are
+established by the analytic proofs. The repository includes the checked Lean
+source and the Python program for Table~\ref{tab:qubit}.
+
+\begin{thebibliography}{8}
+\bibitem{PRCPZ}
+Z. Pucha{\l}a, {\L}. Rudnicki, K. Chabuda, M. Paraniak, and K. {\.Z}yczkowski,
+\href{https://doi.org/10.1103/PhysRevA.92.032109}{Certainty relations, mutual entanglement, and nondisplaceable manifolds},
+Phys. Rev. A \textbf{92}, 032109 (2015).
+\bibitem{ZS}
+K. {\.Z}yczkowski and H.-J. Sommers,
+\href{https://doi.org/10.1088/0305-4470/34/35/335}{Induced measures in the space of mixed quantum states},
+J. Phys. A \textbf{34}, 7111 (2001).
+\bibitem{Dueck}
+J. Dueck, D. Edelmann, and D. Richards,
+\href{https://doi.org/10.1016/j.jmva.2016.10.012}{Distance correlation coefficients for Lancaster distributions},
+J. Multivar. Anal. \textbf{154}, 19 (2017).
+\bibitem{DLMF}
+\href{https://dlmf.nist.gov/18}{NIST Digital Library of Mathematical Functions},
+Chap.~18, Secs.~18.2, 18.3, and 18.12.
+\bibitem{Nemenman}
+I. Nemenman,
+\href{https://doi.org/10.3390/e13122013}{Coincidences and estimation of entropies of random variables with large cardinalities},
+Entropy \textbf{13}, 2013 (2011).
+\bibitem{Hu}
+Z. Hu, Z. Wang, and B. Wu,
+\href{https://doi.org/10.1103/PhysRevE.99.052117}{Generalized Wigner--von Neumann entropy and its typicality},
+Phys. Rev. E \textbf{99}, 052117 (2019).
+\bibitem{Mirbach}
+B. Mirbach and H. J. Korsch,
+\href{https://doi.org/10.1006/aphy.1997.5775}{A generalized entropy measuring quantum localization},
+Ann. Phys. (N.Y.) \textbf{265}, 80 (1998).
+\bibitem{Serino}
+L. Serino, G. Chesi, B. Brecht, L. Maccone, C. Macchiavello, and C. Silberhorn,
+\href{https://doi.org/10.1103/v24q-sl6n}{Complementarity-based complementarity: The choice of mutually unbiased observables shapes quantum uncertainty relations},
+Phys. Rev. Research \textbf{7}, 033152 (2025).
+\end{thebibliography}
+
+\end{document}

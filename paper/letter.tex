@@ -1,0 +1,116 @@
+% Compile twice with pdflatex in a TeX distribution containing REVTeX 4.2.
+\documentclass[aps,prl,reprint,amsmath,amssymb]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+
+\begin{document}
+
+\title{Mutually unbiased bases minimize fluctuations of basis-averaged Shannon entropy}
+\date{November 28, 2026}
+
+\begin{abstract}
+For a Haar-random pure state, which rank-one projective measurements minimize the variance of their average Shannon entropy? We prove that the minimizers are exactly the pairwise mutually unbiased bases, whenever such a family of the specified size exists. This establishes the Shannon-entropy conjecture of Pucha{\l}a and collaborators. An exact expression for the excess variance gives a quantitative penalty for departures from unbiasedness. The proof expresses the entropy covariance in terms of a strictly convex kernel of the squared overlaps between basis vectors.
+\end{abstract}
+
+\maketitle
+
+The entropy of a quantum measurement has two sources of variation. Changing the state changes the probabilities of the outcomes. Changing the basis changes which probabilities are assigned to the same state. Haar averaging removes the basis dependence of the mean entropy for a single measurement, but leaves a basis dependence in the covariance between two measurements. This covariance determines how consistently a set of measurements reports its mean entropy across different input states.
+
+Conjecture~2 of Pucha{\l}a and collaborators proposes that a complete set of mutually unbiased bases minimizes the standard deviation of the average Shannon entropy~\cite{puchala}. Their Conjecture~1 concerns its extrema over individual input states. Their Theorem~4 (Appendix~C) proves the variance minimization for the Tsallis entropy of order two whenever $L$ mutually unbiased bases exist. That entropy is quadratic in the outcome probabilities. For Shannon entropy the logarithm brings in all orders. We obtain their contributions as a convergent series with nonnegative terms. Its first term already determines all minimizing families.
+
+\emph{Measurement ensemble.} Let $\psi$ be a Haar-distributed unit vector in $\mathbb C^d$ and let $\mathcal B=(B_1,\ldots,B_L)$ be a family of orthonormal bases, with $d,L\ge2$. Write $b_{ai}$ for vector $i$ of basis $B_a$. For the same state $\psi$ in each basis define
+\begin{equation}
+  p_{ai}=|\langle b_{ai},\psi\rangle|^2,\qquad
+  H_a=-\sum_i p_{ai}\log p_{ai}.
+\end{equation}
+We use natural logarithms and $0\log 0=0$. Set $\bar H=L^{-1}\sum_a H_a$ and $V(\mathcal B)=\operatorname{Var}_{\psi}(\bar H)$. Each $H_a$ is computed from the exact Born probabilities. The variance is taken across input states, with finite-shot sampling noise excluded.
+
+\emph{Variance excess.} The squared overlaps $u_{ij}^{ab}=|\langle b_{ai},b_{bj}\rangle|^2$ of any two bases sum to $d$. Their mean over all $i,j$ is therefore $m=1/d$. Two bases are mutually unbiased exactly when every squared overlap equals $m$. Introduce $C=L^2d(d+1)$ and the overlap moment gaps
+\begin{equation}
+  J_k^{ab}=\sum_{i,j}(u_{ij}^{ab})^k-d^2m^k,\qquad k\ge2.
+  \label{eq:gap}
+\end{equation}
+Suppose that a family $\mathcal M$ of $L$ pairwise mutually unbiased bases exists in dimension $d$. For every choice of $\mathcal B$, including families with repetitions, the excess $\Delta V=V(\mathcal B)-V(\mathcal M)$ satisfies
+\begin{equation}
+  \Delta V=\frac{1}{C}\sum_{a\ne b}\sum_{k=2}^\infty
+               \frac{J_k^{ab}}{k^2(k-1)^2}.
+  \label{eq:excess}
+\end{equation}
+The outer sum runs over \emph{ordered} pairs. Convexity of $u^k$ gives $J_k^{ab}\ge0$. Since $J_2^{ab}=\sum_{i,j}(u_{ij}^{ab}-m)^2$, the quadratic term gives the stability estimate
+\begin{equation}
+  \Delta V\ge\frac{1}{4C}\sum_{a\ne b}\sum_{i,j}(u_{ij}^{ab}-m)^2.
+  \label{eq:bound}
+\end{equation}
+Consequently $\Delta V=0$ precisely for families of pairwise mutually unbiased bases. Taking $L=d+1$ and then taking the square root of the variance gives the minimization in Conjecture~2 of Ref.~\cite{puchala}.
+
+For $L=d+1$, complete mutually unbiased families are known to be universally optimal configurations of lines in complex projective space (Table~2 of Ref.~\cite{codes}). Equation~\eqref{eq:excess} identifies the pair potential for the Haar entropy variance, with coefficient of $u^k$ equal to $1/[k^2(k-1)^2]$ for $k\ge2$. For every realizable $L$, even when the family is incomplete, the fixed mean of each overlap block yields the same minimization and the quantitative estimate~\eqref{eq:bound}.
+
+\emph{Separating the random length.} Take a vector $g$ of independent standard circular complex Gaussian variables, each with density $e^{-|z|^2}/\pi$. By polar decomposition, $\psi=g/\sqrt R$ is Haar-distributed and independent of $R=\|g\|^2$, which has a gamma distribution with shape $d$ and unit scale~\cite{induced}. Set $X_{ai}=|\langle b_{ai},g\rangle|^2=Rp_{ai}$. Each $X_{ai}$ has the unit exponential law, and its sum over $i$ equals $R$ in each basis. With $f(x)=x\log x-x+1$ this gives
+\begin{equation}
+ S_{\mathcal B}=\frac1L\sum_{a,i}f(X_{ai})
+       =R\log R-R\bar H-R+d .
+ \label{eq:radial}
+\end{equation}
+The conditional mean of $S_{\mathcal B}$ given $R$ is independent of the bases. Its conditional variance is $R^2 V(\mathcal B)$. By total variance, the difference between $\operatorname{Var}S_{\mathcal B}$ and $\operatorname{Var}S_{\mathcal M}$ is $d(d+1)\Delta V$, since $\mathbb E R^2=d(d+1)$.
+
+\emph{Two-vector kernel.} The logarithm can be removed before taking a covariance. For $x>0$,
+\begin{equation}
+ f(x)=\int_0^\infty
+ \frac{e^{-tx}-e^{-t}+(x-1)t e^{-t}}{t^2}\,dt.
+ \label{eq:integral}
+\end{equation}
+The numerator is the difference between an exponential and its tangent at $x=1$, hence is nonnegative. The integral and its first derivative vanish at $1$, while its second derivative is $\int_0^\infty e^{-tx}\,dt=1/x$. Taylor cancellation at zero and exponential decay at infinity justify differentiation for $x$ in compact subsets of $(0,\infty)$. Truncating the integral to $I_n=[1/n,n]$ gives convergence in mean square for $x=X_{ai}$ by domination, since $f(X_{ai})$ has a finite second moment.
+
+Write $A_{\mathcal B}(t)=L^{-1}\sum_{a,i}e^{-tX_{ai}}$. Summing the numerator of Eq.~\eqref{eq:integral} as in Eq.~\eqref{eq:radial} gives $A_{\mathcal B}(t)$ plus the term $[-d+(R-d)t]e^{-t}$. This term depends only on $R$. Unitary invariance makes $\mathbb E[A_{\mathcal B}(t)\mid R]$ independent of $\mathcal B$. Thus all contributions containing the extra term, and the squared means, cancel when the two variances are subtracted on a truncated window. The remaining integral is the difference of $\mathbb E[A_{\mathcal B}(t)A_{\mathcal B}(s)]$ and its value at $\mathcal M$, integrated over $I_n^2$ against $dt\,ds/(t^2s^2)$.
+
+For unit vectors $b,c$, let $X=|\langle b,g\rangle|^2$, $Y=|\langle c,g\rangle|^2$, and $u=|\langle b,c\rangle|^2$. Diagonalizing the Gaussian quadratic form gives the reciprocal determinant of $I+tbb^*+scc^*$, or equivalently the bivariate gamma transform~\cite{lancaster}
+\begin{equation}
+  \mathbb E e^{-tX-sY}
+  =K_{s,t}(u)=\frac{1}{(1+t)(1+s)-tsu}.
+  \label{eq:kernel}
+\end{equation}
+This formula also holds for coincident vectors. For $s,t>0$ the kernel is strictly convex on $0\le u\le1$. The within-basis overlaps are fixed by orthonormality. In every cross-basis sum, Jensen's inequality bounds the sum of $d^2$ kernels below by $d^2 K_{s,t}(m)$, with equality exactly when all entries equal $m$. A mutually unbiased family attains this bound simultaneously for every pair of bases.
+
+\emph{Evaluating the excess.} Expand Eq.~\eqref{eq:kernel} as a geometric series in $tsu/[(1+t)(1+s)]$. The constant and linear terms agree for any two overlap blocks. Subtraction of the unbiased block leaves the moments $J_k^{ab}$ of Eq.~\eqref{eq:gap}. They are nonnegative, so monotone convergence permits termwise integration and passage to the full quadrant. The two integrations have the same factor,
+\begin{equation}
+  \int_0^\infty \frac{t^{k-2}}{(1+t)^{k+1}}\,dt
+    =\frac{1}{k(k-1)},\qquad k\ge2.
+\end{equation}
+Squaring this factor and dividing by $C$ gives Eq.~\eqref{eq:excess}. The series converges also when some overlaps equal one, since each moment gap is at most $d^2$. Equation~\eqref{eq:bound} then quantifies the variance cost of a nonuniform overlap block.
+
+\emph{A complete qubit measurement.} For a qubit measured in one basis, the first outcome probability is uniform on $[0,1]$. Integration of the binary entropy gives variance $V_1=7/12-\pi^2/18$. For the three Pauli axes each pair of bases is unbiased. Substitution of their overlaps into Eq.~\eqref{eq:excess}, using three repetitions of a single basis as the comparison family, gives
+\begin{equation}
+ V_{\mathrm{Pauli}}=
+   \frac{7}{12}-\frac{2\pi^2}{27}
+   -\frac{(\log 2)^2}{3}+\frac{4\log 2}{9}.
+ \label{eq:pauli}
+\end{equation}
+The average of the three measurement entropies has variance $0.0001659347880$ in squared nats, compared with $0.0350219777173$ for three repeated measurements in one basis. Direct quadrature of the entropies on the Bloch sphere gives $0.0001659347869$ for the Pauli triple. The Supplemental Material~\cite{supplement} derives Eq.~\eqref{eq:pauli} and applies the classical Laguerre expansion for equal-shape gamma pairs~\cite{lancaster,dlmf} to cross-basis entropy covariances. This gives the coefficients independently and extends the minimization to induced mixed states and positive Tsallis orders.
+
+\emph{Inequivalent triplets in five dimensions.} The two Haar histograms in Fig.~2 of Serino \emph{et al.}~\cite{serino} have distinct lower tails for the sum of three unbiased measurement entropies in $d=5$. Equation~\eqref{eq:excess} assigns the same variance to both triplets because their squared cross-basis overlaps are all $1/5$. Combining the known single-basis entropy variance~\cite{nemenman,hu} with Eq.~\eqref{eq:excess} gives $V(\mathcal M)\simeq0.007133169818$ squared nats for the basis average~\cite{supplement}. For the sum in bits, the normalization in Fig.~2, our prediction is $9 V(\mathcal M)/(\log 2)^2\simeq0.13362082557$ squared bits.
+
+\emph{Data and code availability.} The accompanying repository contains the deterministic quadrature script and a Lean proof of the finite overlap-kernel inequality and its equality criterion. The Haar and integral reductions are proved analytically above.
+
+\emph{AI disclosure.} OpenAI Codex identified the candidate conjecture, developed the derivation, drafted the manuscript, and produced the numerical and Lean checks in this project.
+
+\begin{thebibliography}{9}
+\bibitem{puchala}
+Z.~Pucha{\l}a, {\L}.~Rudnicki, K.~Chabuda, M.~Paraniak, and K.~{\.Z}yczkowski, Certainty relations, mutual entanglement, and nondisplaceable manifolds, \href{https://doi.org/10.1103/PhysRevA.92.032109}{Phys. Rev. A \textbf{92}, 032109 (2015)}.
+\bibitem{codes}
+H.~Cohn, A.~Kumar, and G.~Minton, Optimal simplices and codes in projective spaces, \href{https://doi.org/10.2140/gt.2016.20.1289}{Geom. Topol. \textbf{20}, 1289 (2016)}, Table~2.
+\bibitem{induced}
+K.~{\.Z}yczkowski and H.-J.~Sommers, Induced measures in the space of mixed quantum states, \href{https://doi.org/10.1088/0305-4470/34/35/335}{J. Phys. A \textbf{34}, 7111 (2001)}.
+\bibitem{lancaster}
+J.~Dueck, D.~Edelmann, and D.~Richards, Distance correlation coefficients for Lancaster distributions, \href{https://doi.org/10.1016/j.jmva.2016.10.012}{J. Multivar. Anal. \textbf{154}, 19 (2017)}.
+\bibitem{supplement}
+See the accompanying \href{supplement.pdf}{Supplemental Material} for the qubit evaluation, gamma and Laguerre calculations, and numerical checks.
+\bibitem{dlmf}
+NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/18}{Chap.~18}, Secs.~18.2, 18.3, and 18.12.
+\bibitem{serino}
+L.~Serino, G.~Chesi, B.~Brecht, L.~Maccone, C.~Macchiavello, and C.~Silberhorn, Complementarity-based complementarity: The choice of mutually unbiased observables shapes quantum uncertainty relations, \href{https://doi.org/10.1103/v24q-sl6n}{Phys. Rev. Research \textbf{7}, 033152 (2025)}.
+\bibitem{nemenman}
+I.~Nemenman, Coincidences and estimation of entropies of random variables with large cardinalities, \href{https://doi.org/10.3390/e13122013}{Entropy \textbf{13}, 2013 (2011)}, Eq.~(5).
+\bibitem{hu}
+Z.~Hu, Z.~Wang, and B.~Wu, Generalized Wigner--von Neumann entropy and its typicality, \href{https://doi.org/10.1103/PhysRevE.99.052117}{Phys. Rev. E \textbf{99}, 052117 (2019)}, Eq.~(8).
+\end{thebibliography}
+\end{document}
